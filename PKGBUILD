@@ -2,7 +2,7 @@
 
 pkgname=openboard
 pkgver=0.2.0
-pkgrel=3
+pkgrel=4
 pkgdesc='Tablero de carriles OpenBoard (GTK 4 y núcleo Rust, GUI y CLI)'
 arch=('x86_64')
 url='https://github.com/robert-flo/kaku-fo_openboard'
