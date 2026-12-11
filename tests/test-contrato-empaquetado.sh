@@ -78,6 +78,10 @@ test_metadata_and_srcinfo_contract() {
     || die "PKGBUILD no ancla la fuente al tarball del tag estable v\${pkgver}"
   grep -qF "cargo build --release --locked" "$PKGBUILD" \
     || die "build() debe compilar con cargo build --release --locked"
+  grep -qF '_srcdir_name="kaku-fo_openboard-${pkgver}"' "$PKGBUILD" \
+    || die "PKGBUILD debe definir _srcdir_name con el dir real del tarball (kaku-fo_openboard-\${pkgver}, no \${pkgname}; hallazgo del run 48832774760)"
+  grep -qF '${srcdir}/${_srcdir_name}/linux' "$PKGBUILD" \
+    || die "build() debe entrar a linux/ via _srcdir_name"
 
   pkgver="$(read_pkgver "$PKGBUILD")"
   [[ $pkgver =~ ^[0-9]+([.][0-9]+)*$ ]] \
@@ -148,7 +152,7 @@ test_package_function_staging() {
   trap "rm -rf '$tmp_dir'" RETURN
 
   pkgver="$(read_pkgver "$PKGBUILD")"
-  src_root="$tmp_dir/src/openboard-${pkgver}"
+  src_root="$tmp_dir/src/kaku-fo_openboard-${pkgver}"
   pkg_root="$tmp_dir/pkg"
   mkdir -p "$src_root/linux/target/release" "$src_root/linux/fonts" \
     "$src_root/site/shared/icons" "$pkg_root"
