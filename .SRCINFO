@@ -1,0 +1,19 @@
+pkgbase = openboard
+	pkgdesc = Tablero de carriles OpenBoard (GTK 4 y núcleo Rust, GUI y CLI)
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/robert-flo/kaku-fo_openboard
+	arch = x86_64
+	license = MIT
+	license = OFL-1.1
+	makedepends = rust
+	makedepends = cargo
+	makedepends = gtk4
+	makedepends = pkgconf
+	depends = gtk4
+	options = !debug
+	options = !lto
+	source = openboard-0.2.0.tar.gz::https://github.com/robert-flo/kaku-fo_openboard/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = ccdcab44c6849602985f7e2adce8caec219983ed1a11539b870818012ec13e34
+
+pkgname = openboard
