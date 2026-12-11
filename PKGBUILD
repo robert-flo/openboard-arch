@@ -16,13 +16,17 @@ sha256sums=(
   'ccdcab44c6849602985f7e2adce8caec219983ed1a11539b870818012ec13e34'
 )
 
+# El tarball de GitHub extrae como kaku-fo_openboard-<ver> (el nombre del repo fuente), no
+# ${pkgname}-${pkgver}: hallazgo del run 48832774760, cd hacia ${pkgname}-${pkgver} no existe.
+_srcdir_name="kaku-fo_openboard-${pkgver}"
+
 build() {
-  cd "${srcdir}/${pkgname}-${pkgver}/linux"
+  cd "${srcdir}/${_srcdir_name}/linux"
   CARGO_TARGET_DIR=target cargo build --release --locked
 }
 
 package() {
-  local source_dir="${srcdir}/${pkgname}-${pkgver}"
+  local source_dir="${srcdir}/${_srcdir_name}"
 
   # install.sh de upstream es solo para usuario (XDG, sin DESTDIR ni PREFIX): el
   # paquete replica sus mismas rutas y entradas, instalando a nivel sistema.
